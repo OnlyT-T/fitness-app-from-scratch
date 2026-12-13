@@ -4,6 +4,7 @@ import { createFileRoute } from "@tanstack/react-router";
 // import { RunningGoalList } from '../components/running/RunningGoalList'
 import { RunningActivityForm } from '../components/running/RunningActivityForm'
 import { RunningActivityHistory } from '../components/running/RunningActivityHistory'
+import { RunningProgressBar } from "../components/running/RunningProgressBar";
 
 export const Route = createFileRoute("/running")({
     component: RunningPage,
@@ -26,6 +27,11 @@ function RunningPage() {
                     Track your running performance.
                 </p>
             </header>
+
+            <RunningProgressBar
+                userId={userId}
+                goalId={5}
+            />
 
             <RunningActivityForm userId={userId} />
 
