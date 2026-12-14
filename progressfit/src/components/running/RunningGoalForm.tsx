@@ -59,14 +59,19 @@ export function RunningGoalForm({ userId }: Props) {
     }
 
     return(
-        <section className="card-surface p-6">
-            <h2 className="text-xl font-bold mb-5">
-                Create Running Goal
-            </h2>
+        <section className="card-surface p-5">
 
-            <form onSubmit={handleSubmit} className="space-y-8">
-                <div>
-                    <label className="block mb-2">
+            <form
+                onSubmit={handleSubmit} 
+                className="space-y-4"
+            >
+
+                <h2 className="section-title">
+                    Create Running Goal
+                </h2>
+
+                <div className="form-field">
+                    <label className="form-label">
                         Metric
                     </label>
 
@@ -75,16 +80,15 @@ export function RunningGoalForm({ userId }: Props) {
                         onChange={(event) =>
                             setMetric(event.target.value as GoalMetric)
                         }
-                        
-                        className="w-2/3 rounded-lg border p-3">
+                        className="form-input">
                             <option value="DISTANCE">Distance</option>
                             <option value="DURATION">Duration</option>
                             <option value="PACE">Pace</option>
                     </select>
                 </div>
 
-                <div>
-                    <label className="block mb-2">
+                <div className="form-field">
+                    <label className="form-label">
                         Target ({units[metric]})
                     </label>
 
@@ -94,14 +98,14 @@ export function RunningGoalForm({ userId }: Props) {
                            required
                            value={target}
                            onChange={(event) => setTartget(event.target.value)}
-                           className="w-2/3 rounded-lg border p-3"
+                           className="form-input"
                            placeholder="Enter your target"
                     />
                 </div>
 
-                <div className="grid grid-cols-2 gap-4">
-                    <div>
-                        <label className="block mb-2">Start Date</label>
+                <div className="grid-2-cols">
+                    <div className="form-field">
+                        <label className="form-label">Start Date</label>
 
                         <input type="date"
                                required
@@ -109,12 +113,12 @@ export function RunningGoalForm({ userId }: Props) {
                                onChange={(event) =>
                                 setStartDate(event.target.value)
                                }
-                               className="w-full rounded-lg border p-3"
+                               className="form-input"
                         />
                     </div>
 
-                    <div>
-                        <label className="block mb-2">End Date</label>
+                    <div className="form-field">
+                        <label className="form-label">End Date</label>
 
                         <input type="date"
                                required
@@ -123,7 +127,7 @@ export function RunningGoalForm({ userId }: Props) {
                                onChange={(event) =>
                                 setEndDate(event.target.value)
                                }
-                               className="w-full rounded-lg border p-3"
+                               className="form-input"
                         />
                     </div>
                 </div>

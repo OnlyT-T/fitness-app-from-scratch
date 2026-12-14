@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-// import { RunningGoalForm } from '../components/running/RunningGoalForm'
-// import { RunningGoalList } from '../components/running/RunningGoalList'
+import { RunningGoalForm } from '../components/running/RunningGoalForm'
+import { RunningGoalList } from '../components/running/RunningGoalList'
 import { RunningActivityForm } from '../components/running/RunningActivityForm'
 import { RunningActivityHistory } from '../components/running/RunningActivityHistory'
 import { RunningProgressBar } from "../components/running/RunningProgressBar";
@@ -28,14 +28,24 @@ function RunningPage() {
                 </p>
             </header>
 
-            <RunningProgressBar
-                userId={userId}
-                goalId={5}
-            />
+            {/* Running Goals Section */}
+            <section className="space-y-6">
 
-            <RunningActivityForm userId={userId} />
+                <RunningGoalForm userId={userId} />
 
-            <RunningActivityHistory userId={userId} />
+                <RunningGoalList userId={userId} />
+
+            </section>
+
+            {/* Running Activities Section */}
+            <section className="space-y-6">
+
+                <RunningActivityForm userId={userId} />
+
+                <RunningActivityHistory userId={userId} />
+
+            </section>
+
 
         </main>
     );

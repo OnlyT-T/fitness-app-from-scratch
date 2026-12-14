@@ -9,6 +9,8 @@ import {
     getRunningGoals,
 } from '../../lib/runningGoals'
 
+import { RunningProgressBar } from './RunningProgressBar'
+
 type Props = {
     userId: number
 }
@@ -57,37 +59,56 @@ export function RunningGoalList({ userId }: Props)
             </h2>
 
             {goalsQuery.data.length === 0 ? (
-                <p>No running goals yet.</p>
+                <p className="empty-state">
+                    No running goals yet.
+                </p>
             ) : (
-                <div className="space-y-4">
+                <div className="card-list">
                     {goalsQuery.data.map((goal) => (
                         <article key={goal.id}
                                  className="card-surface p-5"
                         >
-                            <h3 className="font-bold text-lg">
+                            <h3 className="card-title">
                                 {goal.metric}: {goal.target} {goal.unit}
                             </h3>
 
-                            <p className="text-sm opacity-70 mt-2">
+                            <p className="card-description">
                                 {goal.start_date} &rarr; {goal.end_date}
                             </p>
 
-                            <button type="button"
-                                    disabled={deleteMutation.isPending}
-                                    onClick={() =>
-                                        deleteMutation.mutate(goal.id)
-                                    }
-                                    className="mt-4 rounded-lg border px-4 py-2"
-                            >
-                                Delete
-                            </button>
+                            {/* Running Goal Progress */}
+                            <div className="mt-4">
+                                {goal.metric !== 'PACE' ? (
+                                    <RunningProgressBar
+                                        userId={userId}
+                                        goalId={goal.id}
+                                    />
+                                ) : (
+                                    <p className="text-sm opacity-70">
+                                        Pace tracking is coming soon.
+                                    </p>
+                                )}
+                            </div>
+
+                            <div className="card-actions">
+                                <button type="button"
+                                        disabled={deleteMutation.isPending}
+                                        onClick={() =>
+                                            deleteMutation.mutate(goal.id)
+                                        }
+                                        className="btn-danger ml-auto"
+                                >
+                                    Delete
+                                </button>
+                            </div>
+
                         </article>
                     ))}
                 </div>
             )}
 
             {deleteMutation.isError && (
-                <p className="mt-3 text-red-400">
+                <p className="error-message">
                     {deleteMutation.error.message}
                 </p>
             )}

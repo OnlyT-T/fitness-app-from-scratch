@@ -45,71 +45,114 @@ export function RunningActivityHistory({ userId }: Props) {
     return (
         <section className="space-y-4">
 
-            <h2 className="text-xl font-semibold">
+            <h2 className="section-title">
                 Running History
             </h2>
 
-            {activities.length === 0 && (
-                <p>No running activities yet.</p>
+            {activities.length === 0 ? (
+                <p className="empty-state">
+                    No running activities yet.
+                </p>
+            ) : (
+                <div className="card-list">
+
+                    {activities.map((activity) => (
+
+                        <div
+                            key={activity.id}
+                            className="card-surface p-5"
+                        >
+
+                            <h3 className="card-title">
+                                {activity.performedAt}
+                            </h3>
+
+                            <p>
+                                <span className="card-description"> Distance: </span>
+                                <span className="metric-value"> {activity.distanceKm} km</span>
+                            </p>
+
+                            {/* Running Metrics */}
+
+                            <div className="mt-4 grid grid-cols-2 gap-4">
+
+                                <div>
+                                    <p className="metric-label">
+                                        Duration
+                                    </p>
+
+                                    <p className="metric-value">
+                                        {(activity.durationSec / 60).toFixed(1)} min
+                                    </p>
+                                </div>
+
+                                <div>
+                                    <p className="metric-label">
+                                        Average Pace
+                                    </p>
+
+                                    <p className="metric-value">
+                                        {activity.avgPace} min/km
+                                    </p>
+                                </div>
+
+                                <div>
+                                    <p className="metric-label">
+                                        Average Speed
+                                    </p>
+
+                                    <p className="metric-value">
+                                        {activity.avgSpeed} km/h
+                                    </p>
+                                </div>
+
+                                <div>
+                                    <p className="metric-label">
+                                        Calories
+                                    </p>
+
+                                    <p className="metric-value">
+                                        {activity.calories != null
+                                            ? `${activity.calories} kcal`
+                                            : '—'}
+                                    </p>
+                                </div>
+
+                            </div>
+
+                            {/* Notes */}
+
+                            {activity.notes && (
+                                <p className="card-description">
+                                    Notes: {activity.notes}
+                                </p>
+                            )}
+
+                            {/* Actions */}
+
+                            <div className="card-actions">
+
+                                <button
+                                    type="button"
+                                    disabled={deleteMutation.isPending}
+                                    onClick={() =>
+                                        deleteMutation.mutate(activity.id)
+                                    }
+                                    className="btn-danger ml-auto"
+                                >
+                                    Delete
+                                </button>
+
+                            </div>
+
+                        </div>
+                        
+                    ))}
+                </div>
             )}
 
-            {activities.map((activity) => (
-
-                <div
-                    key={activity.id}
-                    className="rounded-lg border p-4 shadow-sm"
-                >
-
-                    <h3 className="font-semibold">
-                        {activity.performedAt}
-                    </h3>
-
-                    <p>
-                        Distance: {activity.distanceKm}
-                    </p>
-
-                    <p>
-                        Duration: {
-                            (activity.durationSec / 60).toFixed(1)
-                        } minutes
-                    </p>
-
-                    <p>
-                        Average Pace: {activity.avgPace} min/km
-                    </p>
-
-                    <p>
-                        Average Speed: {activity.avgSpeed} km/h
-                    </p>
-
-                    {activity.calories !== null && (
-                        <p> 
-                            Calories: {activity.calories} kcal
-                        </p>
-                    )}
-
-                    {activity.notes && (
-                        <p>
-                            Notes: {activity.notes}
-                        </p>
-                    )}
-
-                    <button
-                        onClick={() =>
-                            deleteMutation.mutate(activity.id)
-                        }
-                        disabled={deleteMutation.isPending}
-                        className="mt-3 rounded bg-red-500 px-3 py-1 text-white hover:bg-red-600"
-                    >
-                        Delete
-                    </button>
-
-                </div>
-
-            ))}
-
             {deleteMutation.isError && (
-                <p className="text-red-500">
+                <p className="error-message">
                     Failed to delete activity.
                 </p>
             )}
