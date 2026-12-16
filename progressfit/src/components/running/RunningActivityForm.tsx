@@ -34,6 +34,10 @@ export function RunningActivityForm({ userId }: Props) {
                 queryKey: ['runningActivities', userId]
             })
 
+            queryClient.invalidateQueries({
+                queryKey: ['runningProgress', userId]
+            })
+
             // Set input back to empty
             setDistanceKm('')
             setDurationMin('')

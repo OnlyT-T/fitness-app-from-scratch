@@ -31,6 +31,10 @@ export function RunningActivityHistory({ userId }: Props) {
             queryClient.invalidateQueries({
                 queryKey: ['runningActivities', userId]
             })
+
+            queryClient.invalidateQueries({
+                queryKey: ['runningProgress', userId]
+            })
         },
     })
 
