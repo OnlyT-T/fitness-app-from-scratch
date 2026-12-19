@@ -1,31 +1,36 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { RunningGoalForm } from '../components/running/RunningGoalForm'
 import { RunningGoalList } from '../components/running/RunningGoalList'
 import { RunningActivityForm } from '../components/running/RunningActivityForm'
 import { RunningActivityHistory } from '../components/running/RunningActivityHistory'
 import { RunningProgressBar } from "../components/running/RunningProgressBar";
+import { localUserId as userId } from '../config/localUser'
 
 export const Route = createFileRoute("/running")({
     component: RunningPage,
 });
 
 function RunningPage() {
-    // Sử dụng user ID tạm thời cho local development
-    // Thay bằng authenticated user sau.
-    const userId = 2
-
     return (
-        <main className="mx-auto max-w-4xl space-y-8 p-6">
+        <main className="main-comp">
 
-            <header className="mb-8">
-                <h1 className="text-3xl font-bold">
-                    Running Dashboard
-                </h1>
+            <header className="main-header">
 
-                <p className="text-gray-500">
-                    Track your running performance.
-                </p>
+                <div>
+                    <h1 className="text-primary main-title">
+                        Running Dashboard
+                    </h1>
+
+                    <p className="text-gray-500">
+                        Track your running performance.
+                    </p>
+                </div>
+
+                <Link to="/summary" className="btn-primary">
+                    View Summary
+                </Link>
+
             </header>
 
             {/* Running Goals Section */}

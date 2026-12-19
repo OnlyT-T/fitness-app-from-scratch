@@ -71,69 +71,69 @@ export function RunningActivityHistory({ userId }: Props) {
                                 {activity.performedAt}
                             </h3>
 
-                            <p>
+                            <p className='mb-4'>
                                 <span className="card-description"> Distance: </span>
                                 <span className="metric-value"> {activity.distanceKm} km</span>
                             </p>
 
                             {/* Running Metrics */}
+                            <div className="rounded-xl border p-5 space-y-4">
+                                <div className="grid grid-cols-2 gap-4">
 
-                            <div className="mt-4 grid grid-cols-2 gap-4">
+                                    <div>
+                                        <p className="metric-label">
+                                            Duration
+                                        </p>
 
-                                <div>
-                                    <p className="metric-label">
-                                        Duration
-                                    </p>
+                                        <p className="metric-value">
+                                            {(activity.durationSec / 60).toFixed(1)} min
+                                        </p>
+                                    </div>
 
-                                    <p className="metric-value">
-                                        {(activity.durationSec / 60).toFixed(1)} min
-                                    </p>
+                                    <div>
+                                        <p className="metric-label">
+                                            Average Pace
+                                        </p>
+
+                                        <p className="metric-value">
+                                            {activity.avgPace} min/km
+                                        </p>
+                                    </div>
+
+                                    <div>
+                                        <p className="metric-label">
+                                            Average Speed
+                                        </p>
+
+                                        <p className="metric-value">
+                                            {activity.avgSpeed} km/h
+                                        </p>
+                                    </div>
+
+                                    <div>
+                                        <p className="metric-label">
+                                            Calories
+                                        </p>
+
+                                        <p className="metric-value">
+                                            {activity.calories != null
+                                                ? `${activity.calories} kcal`
+                                                : '—'}
+                                        </p>
+                                    </div>
+
                                 </div>
-
-                                <div>
-                                    <p className="metric-label">
-                                        Average Pace
-                                    </p>
-
-                                    <p className="metric-value">
-                                        {activity.avgPace} min/km
-                                    </p>
-                                </div>
-
-                                <div>
-                                    <p className="metric-label">
-                                        Average Speed
-                                    </p>
-
-                                    <p className="metric-value">
-                                        {activity.avgSpeed} km/h
-                                    </p>
-                                </div>
-
-                                <div>
-                                    <p className="metric-label">
-                                        Calories
-                                    </p>
-
-                                    <p className="metric-value">
-                                        {activity.calories != null
-                                            ? `${activity.calories} kcal`
-                                            : '—'}
-                                    </p>
-                                </div>
-
                             </div>
 
                             {/* Notes */}
-
                             {activity.notes && (
-                                <p className="card-description">
-                                    Notes: {activity.notes}
+                                <p className="mt-4">
+                                    <span className="card-description"> Notes: </span>
+                                    <span className="metric-value"> {activity.notes}</span>
                                 </p>
                             )}
 
                             {/* Actions */}
-
                             <div className="card-actions">
 
                                 <button

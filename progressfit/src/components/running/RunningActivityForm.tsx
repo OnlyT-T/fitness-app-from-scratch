@@ -217,7 +217,7 @@ export function RunningActivityForm({ userId }: Props) {
             <button
                 type="submit"
                 disabled={mutation.isPending}
-                className="btn-primary"
+                className="btn-primary w-full mt-2"
             >
                 {mutation.isPending ? 'Saving...' : 'Save Activity'}
             </button>

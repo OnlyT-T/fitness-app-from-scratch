@@ -140,7 +140,7 @@ export function RunningGoalForm({ userId }: Props) {
 
                     <button type="submit"
                             disabled={createMutation.isPending}
-                            className="rounded-lg bg-primary px-5 py-3 font-semibold text-black disabled:opacity-50"
+                            className="btn-primary w-full mt-2"
                     >
                         {createMutation.isPending ? 'Creating...' : 'Create Goal'}
                     </button>
